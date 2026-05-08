@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Update packages
+sudo yum update -y
+
+# Install Docker
+sudo yum install -y docker
+
+# Start Docker service
+sudo systemctl start docker
+
+# Enable Docker at boot
+sudo systemctl enable docker
+
+# Add ec2-user to docker group (to run without sudo)
+sudo usermod -aG docker ec2-user
+
+# Verify installation
+docker --version
+
+
+Dockerfile customise code
+
+FROM ubuntu:22.04
+
+RUN apt update && apt install nginx -y
+
+COPY index.html /var/www/html/index.html
+
+CMD ["nginx", "-g", "daemon off;"]
+
+
+Build docker file
+
+docker build -t  name1:name2 .
+
+Run docker file
+
+Docker run -d -p 4000:80  name1:name2
+
+Docker ps
